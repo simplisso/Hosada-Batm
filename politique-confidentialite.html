@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Confidentialité - Hosada Bat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS GLOBAL (Même base que Mentions Légales pour cohérence) */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #F7F7F7; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { margin-bottom: 0.8em; color: #2D3748; font-weight: 600; }
+        
+        .main-header { background-color: #FFFFFF; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 20px 0 10px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6em; font-weight: 700; color: #2D3748; text-decoration: none; }
+        .logo i { color: #3182CE; }
+        .nav-list { list-style: none; display: flex; gap: 10px; }
+        .nav-list li a { padding: 10px 15px; color: #4A4A4A; font-weight: 500; }
+        
+        .legal-content { padding: 60px 0; min-height: 70vh; }
+        .legal-content section { margin-bottom: 40px; }
+        .legal-content h2 { font-size: 1.8em; border-bottom: 2px solid #3182CE; padding-bottom: 10px; }
+        .legal-content ul { padding-left: 20px; margin-bottom: 15px; }
+
+        .main-footer { background-color: #2D3748; color: #A0AEC0; padding: 40px 0 20px; text-align: center; }
+
+        @media (max-width: 767px) {
+            .nav-list { display: none; flex-direction: column; background: #fff; width: 100%; position: absolute; top: 70px; left: 0; z-index: 10; }
+            .nav-list.is-open { display: flex; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo"><i class="fas fa-home"></i> Hosada Bat</a>
+                <button class="menu-toggle" style="background:none; border:none; font-size:1.5em; cursor:pointer;"><i class="fas fa-bars"></i></button>
+            </div>
+            <nav><ul class="nav-list" id="main-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="annonces.html">Annonces</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main class="legal-content container">
+        <h1>Politique de Confidentialité</h1>
+        <p>Date d'entrée en vigueur : 15 Janvier 2025</p>
+
+        <section>
+            <h2>1. Collecte des données</h2>
+            <p>Nous collectons les données suivantes via nos formulaires :</p>
+            <ul>
+                <li>Nom et Prénom</li>
+                <li>Email et Téléphone</li>
+                <li>Détails du projet immobilier</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Vos Droits (RGPD)</h2>
+            <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en contactant : <strong>dpo@agencepro.fr</strong>.</p>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">&copy; 2025 Hosada Bat.</div>
+    </footer>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            document.getElementById('main-menu').classList.toggle('is-open');
+        });
+    </script>
+</body>
+</html>

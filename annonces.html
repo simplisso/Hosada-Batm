@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annonces Immobilières - Hosada Bat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* CSS GLOBAL */
+        /* ==================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #F7F7F7; display: flex; flex-direction: column; min-height: 100vh; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { color: #2D3748; font-weight: 600; }
+        a { text-decoration: none; transition: 0.3s; color: inherit; }
+        main { flex: 1; }
+
+        /* HEADER & NAVIGATION */
+        .main-header { background-color: #FFFFFF; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); padding: 20px 0 10px; position: relative; z-index: 1000; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.6em; font-weight: 700; color: #2D3748; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: #3182CE; }
+        
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5em; cursor: pointer; color: #4A4A4A; }
+
+        .nav-list { list-style: none; display: flex; gap: 5px; padding: 10px 0; }
+        .nav-list li a { font-weight: 500; color: #4A4A4A; padding: 10px 15px; border-bottom: 3px solid transparent; }
+        .nav-list li a:hover, .nav-list li a.active { color: #3182CE; border-bottom: 3px solid #3182CE; }
+        .cta-admin { color: #E53E3E !important; font-weight: 600; }
+
+        /* HERO SECTION */
+        .page-hero { background-color: #EBF8FF; padding: 60px 0; text-align: center; }
+        .page-hero h1 { color: #3182CE; font-size: 2.5em; margin-bottom: 10px; }
+
+        /* LISTING LAYOUT */
+        .annonces-listing { padding: 40px 0; }
+        .listing-content { display: flex; gap: 30px; align-items: flex-start; }
+
+        /* SIDEBAR FILTRES (STICKY) */
+        .filter-sidebar {
+            width: 300px; padding: 25px; background: white; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: sticky; top: 20px;
+        }
+        .filter-group { margin-bottom: 20px; }
+        .filter-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9em; }
+        .filter-group select, .filter-group input {
+            width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 4px; font-family: inherit;
+        }
+
+        /* GRID & CARDS */
+        .annonces-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .annonce-card {
+            background: #FFFFFF; border-radius: 8px; overflow: hidden; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); transition: 0.3s;
+            display: flex; flex-direction: column;
+        }
+        .annonce-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1); }
+        .card-image { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .card-tag { position: absolute; top: 10px; right: 10px; background: #3182CE; color: white; padding: 4px 12px; border-radius: 4px; font-size: 0.8em; font-weight: 600; }
+        .card-content { padding: 20px; flex: 1; }
+        .card-price { font-size: 1.4em; font-weight: 700; color: #E53E3E; margin: 10px 0; display: block; }
+        .card-features { display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid #EDF2F7; color: #718096; font-size: 0.85em; }
+
+        /* BOUTONS */
+        .primary-cta { background: #3182CE; color: white; border: none; padding: 12px; border-radius: 5px; font-weight: 600; cursor: pointer; width: 100%; }
+        .primary-cta:hover { background: #2C5282; }
+
+        /* FOOTER */
+        .main-footer { background-color: #2D3748; color: #A0AEC0; padding: 60px 0 20px; font-size: 0.9em; margin-top: 50px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-grid h3 { color: white; margin-bottom: 20px; font-size: 1.1em; }
+        .footer-grid ul { list-style: none; }
+        .footer-grid ul li { margin-bottom: 10px; }
+        .footer-grid ul li a { color: #A0AEC0; }
+        .footer-grid ul li a:hover { color: #3182CE; }
+        .footer-bottom { text-align: center; border-top: 1px solid #4A5568; padding-top: 20px; color: #718096; }
+
+        /* RESPONSIVE MENU */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-list { 
+                display: none; flex-direction: column; width: 100%; 
+                background: white; position: absolute; top: 100%; left: 0; 
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1); padding: 20px;
+            }
+            .nav-list.active { display: flex; }
+            .listing-content { flex-direction: column; }
+            .filter-sidebar { width: 100%; position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-home"></i> Hosada Bat
+                </a>
+                <button class="menu-toggle" id="mobile-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav>
+                <ul class="nav-list" id="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="annonces.html" class="active">Annonces</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin/login.html" class="cta-admin"><i class="fas fa-user-shield"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Toutes Nos Annonces</h1>
+                <p>Découvrez nos biens disponibles immédiatement.</p>
+            </div>
+        </section>
+
+        <section class="annonces-listing">
+            <div class="container listing-content">
+                
+                <aside class="filter-sidebar">
+                    <h3><i class="fas fa-filter"></i> Affiner</h3>
+                    <div class="filter-group">
+                        <label>Transaction</label>
+                        <select id="f-transaction">
+                            <option value="all">Tous</option>
+                            <option value="vente">Achat</option>
+                            <option value="location">Location</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Budget Max : <span id="price-display">1 000 000 €</span></label>
+                        <input type="range" id="f-price" min="500" max="1000000" step="10000" value="1000000">
+                    </div>
+                    <button class="primary-cta" id="btn-filter">Appliquer les filtres</button>
+                </aside>
+
+                <div class="annonces-grid">
+                    <a href="detail-annonce.html" class="annonce-card" data-price="395000" data-transaction="vente">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80');">
+                            <span class="card-tag">À Vendre</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Villa Moderne - Toulouse</h3>
+                            <span class="card-price">395 000 €</span>
+                            <div class="card-features">
+                                <span><i class="fas fa-bed"></i> 4 ch.</span>
+                                <span><i class="fas fa-expand-alt"></i> 120m²</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="detail-annonce.html" class="annonce-card" data-price="950" data-transaction="location">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80');">
+                            <span class="card-tag">À Louer</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>T3 Lumineux - Lyon</h3>
+                            <span class="card-price">950 € / mois</span>
+                            <div class="card-features">
+                                <span><i class="fas fa-bed"></i> 2 ch.</span>
+                                <span><i class="fas fa-expand-alt"></i> 65m²</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Hosada Bat</h3>
+                    <p>L'expertise immobilière au service de vos projets de vie. Plus de 15 ans d'expérience.</p>
+                </div>
+                <div>
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="annonces.html">Acheter</a></li>
+                        <li><a href="annonces.html">Louer</a></li>
+                        <li><a href="services.html">Vendre</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Légal</h3>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions Légales</a></li>
+                        <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope"></i> contact@hosadabat.fr</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 75001 Paris, France</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Hosada Bat. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Menu Mobile
+        const mobileBtn = document.getElementById('mobile-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // 2. Filtrage
+        const btnFilter = document.getElementById('btn-filter');
+        const rangePrice = document.getElementById('f-price');
+        const priceDisplay = document.getElementById('price-display');
+        const cards = document.querySelectorAll('.annonce-card');
+
+        rangePrice.addEventListener('input', (e) => {
+            priceDisplay.textContent = parseInt(e.target.value).toLocaleString('fr-FR') + ' €';
+        });
+
+        btnFilter.addEventListener('click', () => {
+            const transCritere = document.getElementById('f-transaction').value;
+            const priceMax = parseInt(rangePrice.value);
+
+            cards.forEach(card => {
+                const cPrice = parseInt(card.dataset.price);
+                const cTrans = card.dataset.transaction;
+
+                const matchTrans = (transCritere === 'all' || transCritere === cTrans);
+                const matchPrice = (cPrice <= priceMax);
+
+                card.style.display = (matchTrans && matchPrice) ? 'flex' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

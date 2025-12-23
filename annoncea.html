@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annonces Immobilières - Hosada Bat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* CSS GLOBAL & RÉVISIONS */
+        /* ==================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #F7F7F7; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { margin-bottom: 0.8em; color: #2D3748; font-weight: 600; }
+        a { text-decoration: none; color: #3182CE; transition: color 0.3s; }
+
+        /* HEADER */
+        .main-header { background-color: #FFFFFF; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); padding: 20px 0 10px; }
+        .main-header .container { display: flex; flex-direction: column; gap: 10px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.6em; font-weight: 700; color: #2D3748; }
+        .logo i { color: #3182CE; }
+        .nav-list { list-style: none; display: flex; justify-content: flex-start; }
+        .nav-list li a { font-weight: 500; color: #4A4A4A; border-bottom: 3px solid transparent; padding: 10px 15px; display: block; }
+        .nav-list li a:hover, .nav-list li a.active { color: #3182CE; border-bottom: 3px solid #3182CE; }
+        .cta-admin { font-weight: 600; color: #E53E3E !important; }
+
+        /* PAGE HERO */
+        .page-hero { background-color: #EBF8FF; padding: 60px 0; text-align: center; }
+        .page-hero h1 { color: #3182CE; font-size: 2.5em; }
+
+        /* LISTING & SIDEBAR */
+        .annonces-listing { padding: 40px 0; }
+        .listing-content { display: flex; gap: 30px; align-items: flex-start; }
+
+        .filter-sidebar {
+            width: 100%;
+            max-width: 300px;
+            padding: 25px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            /* AMÉLIORATION : Sticky sidebar */
+            position: sticky;
+            top: 20px;
+        }
+
+        .filter-group { margin-bottom: 20px; }
+        .filter-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9em; }
+        .filter-group select, .filter-group input {
+            width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 4px; font-family: inherit;
+        }
+
+        /* GRID & CARDS */
+        .annonces-grid { flex-grow: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        
+        .annonce-card {
+            background: #FFFFFF; border-radius: 8px; overflow: hidden; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); transition: all 0.3s ease;
+            display: flex; flex-direction: column;
+        }
+        .annonce-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1); }
+        
+        .card-image { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .card-tag { position: absolute; top: 10px; right: 10px; background: #3182CE; color: white; padding: 4px 12px; border-radius: 4px; font-size: 0.8em; font-weight: 600; }
+        
+        .card-content { padding: 20px; flex-grow: 1; }
+        .card-price { font-size: 1.4em; font-weight: 700; color: #E53E3E; display: block; margin: 10px 0; }
+        
+        .card-features { 
+            display: flex; justify-content: space-between; padding-top: 15px; 
+            border-top: 1px solid #EDF2F7; color: #718096; font-size: 0.85em; 
+        }
+
+        /* BOUTONS */
+        .primary-cta {
+            background: #3182CE; color: white; border: none; padding: 12px; 
+            border-radius: 5px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.3s;
+        }
+        .primary-cta:hover { background: #2C5282; }
+
+        /* MESSAGE AUCUN RÉSULTAT */
+        #no-results { display: none; text-align: center; padding: 40px; grid-column: 1 / -1; }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .listing-content { flex-direction: column; }
+            .filter-sidebar { max-width: 100%; position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo"><i class="fas fa-home"></i> Hosada Bat</a>
+                <button class="menu-toggle" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#" class="active">Annonces</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">À Propos</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Toutes Nos Annonces</h1>
+                <p>Trouvez le bien qui vous correspond parmi nos exclusivités.</p>
+            </div>
+        </section>
+
+        <section class="annonces-listing">
+            <div class="container listing-content">
+                
+                <aside class="filter-sidebar">
+                    <h3><i class="fas fa-sliders-h"></i> Filtres</h3>
+                    
+                    <div class="filter-group">
+                        <label for="f-transaction">Transaction</label>
+                        <select id="f-transaction">
+                            <option value="all">Tous</option>
+                            <option value="vente">Achat</option>
+                            <option value="location">Location</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="f-type">Type de bien</label>
+                        <select id="f-type">
+                            <option value="all">Tous les types</option>
+                            <option value="maison">Maison</option>
+                            <option value="appartement">Appartement</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="f-price">Budget Max : <span id="price-display">1 000 000 €</span></label>
+                        <input type="range" id="f-price" min="500" max="1000000" step="10000" value="1000000">
+                    </div>
+
+                    <button class="primary-cta" id="btn-filter">Appliquer les filtres</button>
+                </aside>
+
+                <div class="annonces-grid" id="grid-annonces">
+                    
+                    <article class="annonce-card" data-price="395000" data-transaction="vente" data-type="maison">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80');">
+                            <span class="card-tag">À Vendre</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Villa Moderne - Toulouse</h3>
+                            <span class="card-price">395 000 €</span>
+                            <div class="card-features">
+                                <span><i class="fas fa-bed"></i> 4 ch.</span>
+                                <span><i class="fas fa-expand-alt"></i> 120m²</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="annonce-card" data-price="950" data-transaction="location" data-type="appartement">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80');">
+                            <span class="card-tag">À Louer</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>T3 Lumineux - Lyon 3</h3>
+                            <span class="card-price">950 € / mois</span>
+                            <div class="card-features">
+                                <span><i class="fas fa-bed"></i> 2 ch.</span>
+                                <span><i class="fas fa-expand-alt"></i> 65m²</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="annonce-card" data-price="780000" data-transaction="vente" data-type="maison">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80');">
+                            <span class="card-tag">Exclusivité</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Maison de Maître - Bordeaux</h3>
+                            <span class="card-price">780 000 €</span>
+                            <div class="card-features">
+                                <span><i class="fas fa-bed"></i> 6 ch.</span>
+                                <span><i class="fas fa-expand-alt"></i> 210m²</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div id="no-results">
+                        <i class="fas fa-search fa-3x" style="color: #CBD5E0; margin-bottom: 20px;"></i>
+                        <p>Aucun bien ne correspond à vos critères de recherche.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnFilter = document.getElementById('btn-filter');
+            const rangePrice = document.getElementById('f-price');
+            const priceDisplay = document.getElementById('price-display');
+            const cards = document.querySelectorAll('.annonce-card');
+            const noResults = document.getElementById('no-results');
+
+            // 1. Mise à jour visuelle du prix
+            rangePrice.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value).toLocaleString('fr-FR');
+                priceDisplay.textContent = `${val} €`;
+            });
+
+            // 2. Logique de filtrage
+            btnFilter.addEventListener('click', () => {
+                const typeCritere = document.getElementById('f-type').value;
+                const transCritere = document.getElementById('f-transaction').value;
+                const priceMax = parseInt(rangePrice.value);
+                
+                let countVisible = 0;
+
+                cards.forEach(card => {
+                    const cPrice = parseInt(card.dataset.price);
+                    const cType = card.dataset.type;
+                    const cTrans = card.dataset.transaction;
+
+                    const matchType = (typeCritere === 'all' || typeCritere === cType);
+                    const matchTrans = (transCritere === 'all' || transCritere === cTrans);
+                    const matchPrice = (cPrice <= priceMax);
+
+                    if (matchType && matchTrans && matchPrice) {
+                        card.style.display = 'flex';
+                        countVisible++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Affichage du message "vide"
+                noResults.style.display = countVisible === 0 ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

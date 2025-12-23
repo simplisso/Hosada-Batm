@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez Hosada Bat : Immobilier & Construction</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* CSS GLOBAL (Mêmes styles que index.html) */
+        /* ==================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #F7F7F7; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { margin-bottom: 0.8em; color: #2D3748; font-weight: 600; }
+        h1 { font-size: 2.5em; }
+        a { text-decoration: none; color: #3182CE; transition: color 0.3s; }
+
+        /* Boutons (Call-to-Action) */
+        .primary-cta {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            background-color: #3182CE;
+            color: white !important;
+            border: 2px solid #3182CE;
+            transition: background-color 0.3s, border-color 0.3s;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .primary-cta:hover { background-color: #2C5282; border-color: #2C5282; }
+
+        /* HEADER et NAVIGATION */
+        .main-header { 
+            background-color: #FFFFFF; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+            padding: 20px 0 10px; 
+        }
+        
+        .main-header .container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* LOGO MIS À JOUR */
+        .logo { font-size: 1.6em; font-weight: 700; color: #2D3748; }
+        .logo i { color: #3182CE; }
+        
+        .nav-list { 
+            list-style: none; 
+            display: flex; 
+            width: 100%;
+            justify-content: flex-start;
+            padding-bottom: 5px; 
+        }
+        .nav-list li a { 
+            font-weight: 500; 
+            color: #4A4A4A; 
+            border-bottom: 3px solid transparent; 
+            padding: 10px 15px; 
+            display: block; 
+        }
+        .nav-list li a:hover, .nav-list li .active { 
+            background-color: transparent; 
+            color: #3182CE; 
+            border-bottom: 3px solid #3182CE; 
+        }
+        .cta-admin { font-weight: 600; color: #E53E3E !important; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5em; cursor: pointer; color: #4A4A4A; }
+        
+        /* FOOTER */
+        .main-footer { 
+            background-color: #2D3748; 
+            color: #A0AEC0; 
+            padding: 50px 0 20px; 
+            font-size: 0.9em; 
+        }
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 30px; 
+        }
+        .footer-grid h3 { 
+            color: white; 
+            font-size: 1.2em; 
+        }
+        .footer-grid ul { 
+            list-style: none; 
+        }
+        .footer-grid ul li a { 
+            color: #A0AEC0; 
+            padding: 5px 0; 
+            display: block;
+        }
+        .footer-grid ul li a:hover { 
+            color: #3182CE; 
+        }
+        .footer-bottom { 
+            text-align: center; 
+            border-top: 1px solid #4A5568; 
+            padding-top: 20px; 
+        }
+
+        /* ==================================== */
+        /* STYLES SPÉCIFIQUES CONTACT */
+        /* ==================================== */
+        .contact-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+        .contact-grid {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .contact-form {
+            flex: 2;
+            padding: 30px;
+            border-radius: 8px;
+            background-color: #F7F7F7;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-panel {
+            flex: 1;
+            padding: 30px;
+            border-radius: 8px;
+            background-color: #3182CE;
+            color: white;
+            height: fit-content; 
+        }
+
+        .info-panel h3 {
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        /* Formulaires */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+        }
+
+        .map-section {
+            padding: 0 0 60px 0;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 8px;
+            background-color: #eee;
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 992px) {
+            .contact-grid {
+                flex-direction: column;
+            }
+            .info-panel {
+                order: -1; 
+            }
+        }
+
+        @media (max-width: 767px) {
+            .menu-toggle { display: block; }
+            .main-nav { position: relative; width: 100%; }
+            .nav-list { 
+                display: none; 
+                flex-direction: column; 
+                width: 100%; 
+                position: absolute; 
+                top: 0; 
+                left: 0; 
+                background-color: #FFFFFF;
+                z-index: 1000; 
+                border-top: 1px solid #ccc; 
+            }
+            .nav-list.is-open { display: flex; }
+            .nav-list li a { padding: 15px 20px; border-bottom: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hammer"></i> Hosada Bat
+                </a>
+                
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="main-nav">
+                <ul id="main-menu" class="nav-list">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="annonces.html">Annonces</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="admin/login.html" class="cta-admin"><i class="fas fa-user-shield"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        
+        <section class="contact-section">
+            <div class="container">
+                <h1 style="text-align: center; margin-bottom: 40px;">Parlons de Votre Projet</h1>
+                
+                <div class="contact-grid">
+                    
+                    <div class="contact-form">
+                        <h2>Envoyez-nous un Message</h2>
+                        <form action="#" method="POST">
+                            
+                            <div class="form-group">
+                                <label for="subject">Objet de votre demande</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">-- Choisir une expertise --</option>
+                                    <optgroup label="Immobilier">
+                                        <option value="estimation">Demande d'Estimation Gratuite</option>
+                                        <option value="achat">Renseignement sur l'Achat</option>
+                                        <option value="location">Renseignement sur la Location</option>
+                                    </optgroup>
+                                    <optgroup label="Construction & BTP">
+                                        <option value="construction">Projet de Construction Neuve</option>
+                                        <option value="renovation">Rénovation ou Extension</option>
+                                        <option value="devis">Demande de Devis Travaux</option>
+                                    </optgroup>
+                                    <option value="autre">Autre Demande</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="name">Votre Nom Complet</label>
+                                <input type="text" id="name" name="name" required placeholder="Ex: Jean Dupont">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Votre Adresse Email</label>
+                                <input type="email" id="email" name="email" required placeholder="Ex: votre@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Votre Numéro de Téléphone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Ex: 06 12 34 56 78">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Votre Message / Détails du projet</label>
+                                <textarea id="message" name="message" required placeholder="Décrivez votre projet immobilier ou vos besoins en construction..."></textarea>
+                            </div>
+
+                            <button type="submit" class="primary-cta" style="width: 100%; border: none;">Envoyer le Message</button>
+                        </form>
+                    </div>
+                    
+                    <div class="info-panel">
+                        <h3>Nos Coordonnées</h3>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Adresse du Siège</strong><br>
+                                12 Rue de l'Immo & BTP, 75001 Paris
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Téléphone</strong><br>
+                                +33 1 23 45 67 89
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong><br>
+                                contact@hosadabat.fr
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Heures d'Ouverture</strong><br>
+                                Lun - Ven : 9h00 - 18h00<br>
+                                Sam : Sur rendez-vous
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 30px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                            <small><i class="fas fa-info-circle"></i> Pour tout projet de construction, un expert technique peut se déplacer gratuitement pour une première étude de terrain.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="container">
+                <h2 style="margin-bottom: 20px;">Où nous trouver</h2>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m2!1s0x47e66e1f06e2b70f%3A0x40b82c3688c9460!2sParis!5e0!3m2!1sfr!2sfr!4v1625123456789!5m2!1sfr!2sfr" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Hosada Bat</h3>
+                    <p>Construction et Immobilier avec transparence et expertise.</p>
+                </div>
+                <div>
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="services.html">Construction & Neuf</a></li>
+                        <li><a href="annonces.html">Acheter</a></li>
+                        <li><a href="annonces.html">Louer</a></li>
+                        <li><a href="services.html">Vendre (Estimation)</a></li>
+                        <li><a href="contact.html">Nous Contacter</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Informations Légales</h3>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions Légales</a></li>
+                        <li><a href="politique-confidentialite.html">Politique de Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 12 Rue de l'Immo, 75001 Paris</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@hosadabat.fr</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Hosada Bat. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // GESTION DU MENU RESPONSIVE
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navList = document.getElementById('main-menu');
+            
+            if (menuToggle && navList) {
+                menuToggle.addEventListener('click', () => {
+                    navList.classList.toggle('is-open'); 
+                    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+                    menuToggle.setAttribute('aria-expanded', !isExpanded);
+                });
+            }
+
+            // GESTION DE LA SOUMISSION DU FORMULAIRE
+            const contactForm = document.querySelector('.contact-form form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault(); 
+                    alert("Votre message a été envoyé avec succès ! Un conseiller Hosada Bat (Immo ou BTP selon votre demande) vous recontactera sous 24h.");
+                    contactForm.reset(); 
+                });
+            }
+        });
+    </script>
+</body>
+</html>

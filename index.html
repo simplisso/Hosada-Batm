@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosada Bat - Votre Partenaire Construction & Immobilier</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* CSS GLOBAL (Abregé pour concision)   */
+        /* ==================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #F7F7F7; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { margin-bottom: 0.8em; color: #2D3748; font-weight: 600; }
+        h1 { font-size: 2.5em; }
+        a { text-decoration: none; color: #3182CE; transition: color 0.3s; }
+
+        /* Boutons (Call-to-Action) */
+        .primary-cta {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            background-color: #3182CE;
+            color: white !important;
+            border: 2px solid #3182CE;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .primary-cta:hover { background-color: #2C5282; border-color: #2C5282; }
+
+        .secondary-cta {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            background-color: transparent !important;
+            color: #3182CE !important;
+            border: 2px solid #3182CE;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .secondary-cta:hover { background-color: #EBF8FF !important; }
+
+        /* HEADER et NAVIGATION (STYLE CLAIR ORIGINAL + Position empilée) */
+        .main-header { 
+            background-color: #FFFFFF; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+            padding: 20px 0 10px; /* Padding ajusté */
+        }
+        
+        /* Conteneur principal du Header - Colonne pour l'empilement */
+        .main-header .container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; /* Espacement réduit entre logo et nav */
+        }
+        
+        /* Ligne du Logo et du Burger Menu */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo { font-size: 1.6em; font-weight: 700; color: #2D3748; }
+        .logo i { color: #3182CE; }
+        
+        .nav-list { 
+            list-style: none; 
+            display: flex; 
+            width: 100%;
+            justify-content: flex-start; /* Aligner à gauche */
+            padding-bottom: 5px; /* Pour donner un peu d'air */
+        }
+        /* Style de lien original (fond transparent, soulignement en bleu) */
+        .nav-list li a { 
+            font-weight: 500; 
+            color: #4A4A4A; 
+            border-bottom: 3px solid transparent; 
+            padding: 10px 15px; 
+            display: block; 
+        }
+        .nav-list li a:hover, .nav-list li .active { 
+            background-color: transparent; 
+            color: #3182CE; 
+            border-bottom: 3px solid #3182CE; 
+        }
+        .cta-admin { font-weight: 600; color: #E53E3E !important; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5em; cursor: pointer; color: #4A4A4A; }
+        
+        /* FOOTER */
+        .main-footer { 
+            background-color: #2D3748; 
+            color: #A0AEC0; 
+            padding: 50px 0 20px; 
+            font-size: 0.9em; 
+        }
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 30px; 
+        }
+        .footer-grid h3 { 
+            color: white; 
+            font-size: 1.2em; 
+        }
+        .footer-grid ul { 
+            list-style: none; 
+        }
+        .footer-grid ul li a { 
+            color: #A0AEC0; 
+            padding: 5px 0; 
+            display: block;
+        }
+        .footer-grid ul li a:hover { 
+            color: #3182CE; 
+        }
+        .footer-bottom { 
+            text-align: center; 
+            border-top: 1px solid #4A5568; 
+            padding-top: 20px; 
+        }
+
+        /* ==================================== */
+        /* STYLES SPÉCIFIQUES ACCUEIL (Identiques) */
+        /* ==================================== */
+        /* 1. HERO / BANNIÈRE SLIDER */
+        .hero-banner {
+            position: relative;
+            height: 60vh; 
+            min-height: 450px;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide.active { opacity: 1; }
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+        }
+        .hero-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        .hero-content p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        /* 2. BARRE DE RECHERCHE RAPIDE */
+        .search-bar {
+            background-color: #FFFFFF;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-50%); 
+            margin-bottom: -50px; 
+            position: relative;
+            z-index: 3;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        /* MODIFICATION POUR INCLURE LE BOUTON CONSTRUCTION/DEVIS */
+        .search-options {
+            display: flex;
+            gap: 15px;
+            flex-grow: 1;
+        }
+        .search-bar input, .search-bar select {
+            padding: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+            font-family: inherit;
+            flex-grow: 1; 
+            min-width: 150px;
+        }
+        .search-bar button {
+            background-color: #E53E3E; 
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap; /* Empêche le texte de sauter à la ligne */
+        }
+        .search-bar button:hover {
+            background-color: #C53030;
+        }
+        /* Style spécifique pour le bouton Construction/Devis */
+        .cta-construction {
+            background-color: #3182CE !important; /* Couleur bleue */
+            border: 1px solid #3182CE;
+        }
+        .cta-construction:hover {
+            background-color: #2C5282 !important;
+        }
+        /* FIN MODIFICATION BARRE DE RECHERCHE */
+
+
+        /* 3. SECTION ANNONCES (Mises en avant) */
+        .featured-annonces {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .tabs {
+            margin-bottom: 30px;
+            display: inline-flex;
+            border: 2px solid #3182CE;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .tab-button {
+            padding: 10px 20px;
+            background-color: white;
+            color: #3182CE;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .tab-button.active {
+            background-color: #3182CE;
+            color: white;
+        }
+        .annonces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .annonce-card {
+            background: #FFFFFF;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            transition: transform 0.3s;
+            display: none; 
+        }
+        .annonce-card.active-tab {
+             display: block; 
+        }
+        .card-image {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .card-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #3182CE;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-price {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #E53E3E; 
+            display: block;
+            margin-bottom: 15px;
+        }
+        .card-features {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #4A5568;
+            border-top: 1px solid #EDF2F7;
+            padding-top: 10px;
+        }
+        /* 4. SECTION AVANTAGES / CHIFFRES CLÉS */
+        .key-figures-section {
+            background-color: #EBF8FF; 
+            padding: 50px 0;
+            text-align: center;
+        }
+        .figures-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        /* Style pour les nouveaux chiffres */
+        .figure-item {
+            flex-basis: 25%;
+            padding: 10px;
+        }
+        .figure-item strong {
+            display: block;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #E53E3E; /* Rouge d'accentuation */
+            margin-bottom: 5px;
+        }
+        .figure-item p {
+            font-size: 1em;
+            color: #4A4A4A;
+        }
+
+
+        /* MEDIA QUERIES */
+        @media (max-width: 767px) {
+            .header-top { 
+                justify-content: space-between; 
+            }
+            .menu-toggle { display: block; }
+            .main-nav { position: relative; width: 100%; } 
+            
+            /* Menu Burger (Affiché verticalement) */
+            .nav-list { 
+                display: none; 
+                flex-direction: column; 
+                width: 100%; 
+                position: absolute; 
+                top: 0; 
+                left: 0; 
+                background-color: #FFFFFF; /* Fond blanc sur mobile */
+                z-index: 1000; 
+                border-top: 1px solid #ccc; 
+            }
+            .nav-list.is-open { display: flex; }
+            .nav-list li a { padding: 15px 20px; border-bottom: 1px solid #eee; }
+            
+            /* ... autres styles responsive (search-bar, etc.) ... */
+            .search-bar, .search-options {
+                flex-direction: column;
+                transform: translateY(-10%); 
+                margin-bottom: 0; 
+                margin-top: 20px;
+                position: static;
+            }
+            .search-bar input, .search-bar select, .search-bar button {
+                width: 100%;
+                min-width: unset;
+            }
+            
+            .featured-annonces { padding-top: 20px; }
+
+            .figure-item { flex-basis: 50%; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hammer"></i> Hosada Bat 
+                </a>
+                
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="main-nav">
+                <ul id="main-menu" class="nav-list">
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="annonces.html">Annonces</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin/login.html" class="cta-admin"><i class="fas fa-user-shield"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        
+        <section class="hero-banner">
+            
+            <div class="slide active" style="background-image: url('https://via.placeholder.com/1600x900?text=Chantier+Construction+Neuve');" data-text="Votre projet clé en main : de la conception à la livraison.">
+                <div class="slide-overlay"></div>
+                <div class="hero-content">
+                    <h1>Hosada Bat : Votre Constructeur de Confiance</h1>
+                    <p id="slide-text-construction">Votre projet clé en main : de la conception à la livraison.</p>
+                    <a href="services.html" class="primary-cta">Découvrir nos Projets <i class="fas fa-hard-hat"></i></a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('https://via.placeholder.com/1600x900?text=Villa+Luxe+Vue+Mer');" data-text="Trouvez la villa de vos rêves en bord de mer.">
+                <div class="slide-overlay"></div>
+                <div class="hero-content">
+                    <h1>L'Immobilier d'Exception Simplifié</h1>
+                    <p id="slide-text">Trouvez la villa de vos rêves en bord de mer.</p>
+                    <a href="annonces.html" class="primary-cta">Explorer les Biens <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="slide" style="background-image: url('https://via.placeholder.com/1600x900?text=Appartement+Centre+Ville');" data-text="Des appartements neufs au cœur du centre-ville.">
+                <div class="slide-overlay"></div>
+                <div class="hero-content">
+                    <h1>L'Immobilier d'Exception Simplifié</h1>
+                    <p id="slide-text-2">Des appartements neufs au cœur du centre-ville.</p>
+                    <a href="annonces.html" class="primary-cta">Explorer les Biens <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('https://via.placeholder.com/1600x900?text=Famille+Maison+Jardin');" data-text="Vendez votre bien au meilleur prix, sans stress.">
+                <div class="slide-overlay"></div>
+                <div class="hero-content">
+                    <h1>L'Immobilier d'Exception Simplifié</h1>
+                    <p id="slide-text-3">Vendez votre bien au meilleur prix, sans stress.</p>
+                    <a href="contact.html" class="primary-cta">Demander une Estimation <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+        </section>
+        
+        <div class="container">
+            <div class="search-bar">
+                <div class="search-options">
+                    <select>
+                        <option>Achat</option>
+                        <option>Location</option>
+                    </select>
+                    <select>
+                        <option>Appartement</option>
+                        <option>Maison</option>
+                        <option>Terrain</option>
+                    </select>
+                    <input type="text" placeholder="Ville, Code Postal ou Référence...">
+                </div>
+                
+                <button><i class="fas fa-search"></i> Rechercher</button>
+                
+                <a href="contact.html" class="primary-cta cta-construction">
+                    <i class="fas fa-tools"></i> Projet Construction/Rénovation
+                </a>
+            </div>
+        </div>
+
+        <section class="featured-annonces">
+            <div class="container">
+                <h2>Nos Biens Mis en Avant</h2>
+                
+                <div class="tabs">
+                    <button class="tab-button active" data-filter="Achat">À Vendre</button>
+                    <button class="tab-button" data-filter="Location">À Louer</button>
+                </div>
+                
+                <div class="annonces-grid" id="annonces-grid">
+                    
+                    <div class="annonce-card active-tab" data-category="Achat">
+                        <div class="card-image" style="background-image: url('https://via.placeholder.com/600x400?text=Maison+Marseille');">
+                            <span class="card-tag">EXCLUSIVITÉ</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Maison familiale avec grand jardin</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 13008 Marseille - Les Goudes</p>
+                            <span class="card-price">680 000 €</span>
+                            <div class="card-features">
+                                <div class="card-feature-item">
+                                    <i class="fas fa-bed"></i> 4
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-expand-alt"></i> 135m²
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-layer-group"></i> 2 Niveaux
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="annonce-card active-tab" data-category="Achat">
+                        <div class="card-image" style="background-image: url('https://via.placeholder.com/600x400?text=Appartement+Paris');">
+                            <span class="card-tag">NOUVEAUTÉ</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>T2 Rénové - Quartier Opéra</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 75002 Paris</p>
+                            <span class="card-price">450 000 €</span>
+                            <div class="card-features">
+                                <div class="card-feature-item">
+                                    <i class="fas fa-bed"></i> 1
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-expand-alt"></i> 45m²
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-toilet"></i> 1 SDB
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="annonce-card" data-category="Location">
+                        <div class="card-image" style="background-image: url('https://via.placeholder.com/600x400?text=Studio+Etudiant+Lyon');">
+                            <span class="card-tag">DISPONIBLE</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Studio Meublé Proche Université</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 69007 Lyon</p>
+                            <span class="card-price">650 € / mois</span>
+                            <div class="card-features">
+                                <div class="card-feature-item">
+                                    <i class="fas fa-bed"></i> Studio
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-expand-alt"></i> 25m²
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-utensils"></i> Cuisine Équipée
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="annonce-card" data-category="Location">
+                        <div class="card-image" style="background-image: url('https://via.placeholder.com/600x400?text=Maison+Toulouse+Location');">
+                            <span class="card-tag">COUP DE COEUR</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Grande Maison avec piscine et garage</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> 31000 Toulouse - Périphérie</p>
+                            <span class="card-price">1 800 € / mois</span>
+                            <div class="card-features">
+                                <div class="card-feature-item">
+                                    <i class="fas fa-bed"></i> 5
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-expand-alt"></i> 180m²
+                                </div>
+                                <div class="card-feature-item">
+                                    <i class="fas fa-car"></i> Garage
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <a href="annonces.html" class="primary-cta">Voir Toutes les Annonces (245)</a>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="construction-promo" style="padding: 60px 0; background-color: #F0F4F8; text-align: center;">
+            <div class="container">
+                <h2 style="color: #3182CE;">Notre Cœur de Métier : La Construction</h2>
+                <p style="font-size: 1.1em; max-width: 700px; margin: 0 auto 30px;">
+                    Hosada Bat est avant tout un bâtisseur. Nous maîtrisons chaque étape de votre projet, garantissant qualité, innovation et respect des normes.
+                </p>
+                <a href="services.html" class="secondary-cta">Voir nos Expertises Bâtiment <i class="fas fa-hammer"></i></a>
+            </div>
+        </section>
+        <section class="services-section" style="padding: 60px 0;">
+            <div class="container" style="text-align: center;">
+                <h2>Notre Engagement à Vos Côtés</h2>
+                <p style="margin-bottom: 40px;">Un service complet, de l'estimation à la signature finale.</p>
+                
+                <div class="service-icons-grid" style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px;">
+                    <div style="flex: 1 1 200px; text-align: center;">
+                        <i class="fas fa-drafting-compass" style="font-size: 3em; color: #3182CE; margin-bottom: 15px;"></i>
+                        <h3 style="font-size: 1.2em; margin-bottom: 5px;">Conception & Maîtrise d'Œuvre</h3>
+                        <p>De l'étude de faisabilité à la gestion de chantier complète.</p>
+                    </div>
+                    <div style="flex: 1 1 200px; text-align: center;">
+                        <i class="fas fa-chart-line" style="font-size: 3em; color: #3182CE; margin-bottom: 15px;"></i>
+                        <h3 style="font-size: 1.2em; margin-bottom: 5px;">Estimation Précise</h3>
+                        <p>Méthodes d'évaluation basées sur les données du marché.</p>
+                    </div>
+                    <div style="flex: 1 1 200px; text-align: center;">
+                        <i class="fas fa-hands-helping" style="font-size: 3em; color: #3182CE; margin-bottom: 15px;"></i>
+                        <h3 style="font-size: 1.2em; margin-bottom: 5px;">Accompagnement Expert</h3>
+                        <p>Un interlocuteur unique pour gérer l'intégralité de votre dossier.</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="key-figures-section">
+            <div class="container">
+                <h2>Notre Succès en Chiffres</h2>
+                <div class="figures-grid">
+                    <div class="figure-item">
+                        <strong>+50</strong>
+                        <p>Biens construits</p>
+                    </div>
+                    <div class="figure-item">
+                        <strong>10 ans</strong>
+                        <p>d'Expertise</p>
+                    </div>
+                    <div class="figure-item">
+                        <strong>+40</strong>
+                        <p>Biens Vendus/Loués</p>
+                    </div>
+                    <div class="figure-item">
+                        <strong>98%</strong>
+                        <p>de Clients Satisfaits</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Hosada Bat</h3>
+                    <p>Construction et Immobilier avec transparence et expertise.</p>
+                </div>
+                <div>
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="services.html">Construction & Neuf</a></li>
+                        <li><a href="annonces.html">Acheter</a></li>
+                        <li><a href="annonces.html">Louer</a></li>
+                        <li><a href="services.html">Vendre (Estimation)</a></li>
+                        <li><a href="contact.html">Nous Contacter</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Informations Légales</h3>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions Légales</a></li>
+                        <li><a href="politique-confidentialite.html">Politique de Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 12 Rue de l'Immo, 75001 Paris</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@agencepro.fr</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Hosada Bat. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // ====================================
+            // 1. GESTION DU MENU RESPONSIVE (Burger Menu)
+            // ====================================
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navList = document.getElementById('main-menu');
+            
+            if (menuToggle && navList) {
+                menuToggle.addEventListener('click', () => {
+                    navList.classList.toggle('is-open'); 
+                    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+                    menuToggle.setAttribute('aria-expanded', !isExpanded);
+                });
+            }
+
+            // ====================================
+            // 2. GESTION DU DIAPORAMA (Slider Hero)
+            // LÉGÈRE MODIFICATION DU SLIDER POUR GÉRER LE NOUVEAU SLIDE DE CONSTRUCTION
+            // ====================================
+            const slides = document.querySelectorAll('.slide');
+            const heroContent = document.querySelector('.hero-content');
+            let currentSlide = 0;
+
+            const updateSlideContent = (index) => {
+                // Cette fonction trouve le contenu H1 et P à l'intérieur du slide ACTIF
+                const activeSlide = slides[index];
+                const activeContent = activeSlide.querySelector('.hero-content');
+                
+                if (activeContent) {
+                    const newText = activeSlide.dataset.text;
+                    // On ne met à jour que le texte P car le H1 peut changer entre "Hosada Bat: Votre Constructeur" et "L'Immobilier d'Exception"
+                    activeContent.querySelector('p').textContent = newText;
+                }
+            };
+
+
+            const changeSlide = () => {
+                slides.forEach(slide => slide.classList.remove('active'));
+                
+                currentSlide = (currentSlide + 1) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                updateSlideContent(currentSlide);
+            };
+            
+            if (slides.length > 1) {
+                // Initialise le texte du premier slide (maintenant la construction)
+                updateSlideContent(0);
+                setInterval(changeSlide, 5000); 
+            }
+
+            // ====================================
+            // 3. GESTION DES ONGLET (Filtre Achat/Location)
+            // ====================================
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const annonceCards = document.querySelectorAll('.annonce-card');
+            
+            const handleTabClick = (e) => {
+                const filterCategory = e.target.dataset.filter;
+                
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                annonceCards.forEach(card => {
+                    const cardCategory = card.dataset.category;
+                    
+                    card.classList.remove('active-tab');
+                    
+                    if (cardCategory === filterCategory) {
+                        card.classList.add('active-tab');
+                    }
+                });
+            };
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', handleTabClick);
+            });
+        });
+    </script>
+</body>
+</html>

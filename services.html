@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction, Rénovation et Services Immobiliers - Hosada Bat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* CSS GLOBAL (Mêmes styles que index.html) */
+        /* ==================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #F7F7F7; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { margin-bottom: 0.8em; color: #2D3748; font-weight: 600; }
+        h1 { font-size: 2.5em; }
+        a { text-decoration: none; color: #3182CE; transition: color 0.3s; }
+
+        /* Boutons (Call-to-Action) */
+        .primary-cta {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            background-color: #3182CE;
+            color: white !important;
+            border: 2px solid #3182CE;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .primary-cta:hover { background-color: #2C5282; border-color: #2C5282; }
+
+        .secondary-cta {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            background-color: transparent !important;
+            color: #3182CE !important;
+            border: 2px solid #3182CE;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .secondary-cta:hover { background-color: #EBF8FF !important; }
+
+        /* HEADER et NAVIGATION (Mise à jour de l'icône du logo pour refléter la construction) */
+        .main-header { 
+            background-color: #FFFFFF; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+            padding: 20px 0 10px; 
+        }
+        
+        .main-header .container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* CHANGEMENT ICÔNE LOGO DANS HEADER */
+        .logo { font-size: 1.6em; font-weight: 700; color: #2D3748; }
+        .logo i { color: #3182CE; } /* Le style de la couleur reste */
+        /* FIN CHANGEMENT LOGO */
+
+        .nav-list { 
+            list-style: none; 
+            display: flex; 
+            width: 100%;
+            justify-content: flex-start;
+            padding-bottom: 5px; 
+        }
+        .nav-list li a { 
+            font-weight: 500; 
+            color: #4A4A4A; 
+            border-bottom: 3px solid transparent; 
+            padding: 10px 15px; 
+            display: block; 
+        }
+        .nav-list li a:hover, .nav-list li .active { 
+            background-color: transparent; 
+            color: #3182CE; 
+            border-bottom: 3px solid #3182CE; 
+        }
+        .cta-admin { font-weight: 600; color: #E53E3E !important; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5em; cursor: pointer; color: #4A4A4A; }
+        
+        /* FOOTER */
+        .main-footer { 
+            background-color: #2D3748; 
+            color: #A0AEC0; 
+            padding: 50px 0 20px; 
+            font-size: 0.9em; 
+        }
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 30px; 
+        }
+        .footer-grid h3 { 
+            color: white; 
+            font-size: 1.2em; 
+        }
+        .footer-grid ul { 
+            list-style: none; 
+        }
+        .footer-grid ul li a { 
+            color: #A0AEC0; 
+            padding: 5px 0; 
+            display: block;
+        }
+        .footer-grid ul li a:hover { 
+            color: #3182CE; 
+        }
+        .footer-bottom { 
+            text-align: center; 
+            border-top: 1px solid #4A5568; 
+            padding-top: 20px; 
+        }
+
+        /* ==================================== */
+        /* STYLES SPÉCIFIQUES SERVICES */
+        /* ==================================== */
+        .page-hero {
+            background-color: #EBF8FF;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .page-hero h1 {
+            color: #3182CE;
+        }
+        
+        .services-grid {
+            padding: 60px 0;
+            display: grid;
+            /* MODIFICATION : 2 colonnes minimum pour mieux structurer */
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        /* Style spécifique pour la construction (priorité) */
+        .service-card.construction-priority {
+            border-top-color: #E53E3E; /* Rouge pour différencier le service principal */
+        }
+        .service-card.construction-priority i {
+            color: #E53E3E;
+        }
+        
+        .service-card {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 5px solid #3182CE;
+            transition: box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card i {
+            font-size: 3em;
+            color: #3182CE;
+            margin-bottom: 15px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        /* Call-to-action bar */
+        .cta-bar {
+            background-color: #2D3748;
+            padding: 40px 0;
+            color: white;
+            text-align: center;
+        }
+        .cta-bar h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 767px) {
+            .menu-toggle { display: block; }
+            .main-nav { position: relative; width: 100%; }
+            .nav-list { 
+                display: none; 
+                flex-direction: column; 
+                width: 100%; 
+                position: absolute; 
+                top: 0; 
+                left: 0; 
+                background-color: #FFFFFF;
+                z-index: 1000; 
+                border-top: 1px solid #ccc; 
+            }
+            .nav-list.is-open { display: flex; }
+            .nav-list li a { padding: 15px 20px; border-bottom: 1px solid #eee; }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hammer"></i> Hosada Bat
+                </a>
+                
+                <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="main-nav">
+                <ul id="main-menu" class="nav-list">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="annonces.html">Annonces</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin/login.html" class="cta-admin"><i class="fas fa-user-shield"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        
+        <section class="page-hero">
+            <div class="container">
+                <h1>Notre Double Expertise : Construction & Immobilier</h1>
+                <p>En tant que constructeur, nous vous offrons la sécurité et la qualité. En tant qu'agence, nous maximisons la valeur de votre bien.</p>
+            </div>
+        </section>
+
+        <section class="services-grid-section">
+            <div class="container services-grid">
+                
+                <div class="service-card construction-priority">
+                    <i class="fas fa-hard-hat"></i>
+                    <h3>Construction Neuve (Clé en Main)</h3>
+                    <p>Nous concevons et bâtissons votre villa ou immeuble résidentiel de A à Z. Étude de terrain, plans, permis de construire et assurance décennale. Votre projet sur mesure, sans intermédiaires.</p>
+                    <a href="contact.html?subject=ConstructionNeuve" class="primary-cta" style="margin-top: 20px;">Démarrer mon Projet</a>
+                </div>
+
+                <div class="service-card construction-priority">
+                    <i class="fas fa-paint-roller"></i>
+                    <h3>Rénovation & Extension</h3>
+                    <p>Modernisez votre patrimoine pour optimiser sa performance et sa valeur. Rénovation énergétique, réaménagement intérieur, extensions ou surélévations. Un seul interlocuteur pour tous les corps de métier.</p>
+                    <a href="contact.html?subject=Renovation" class="primary-cta" style="margin-top: 20px;">Demander un Devis</a>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Vente et Estimation</h3>
+                    <p>Obtenez une évaluation gratuite et précise de votre bien. Nous nous occupons de la commercialisation, des visites, et de la négociation jusqu'à la signature finale.</p>
+                    <a href="contact.html?subject=EstimationVente" class="secondary-cta" style="margin-top: 20px;">Demander une Estimation</a>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-search-dollar"></i>
+                    <h3>Recherche et Achat</h3>
+                    <p>Nous vous aidons à trouver la propriété idéale en fonction de vos critères. Accès à notre catalogue complet, organisation des visites et assistance dans les démarches d'achat.</p>
+                    <a href="annonces.html" class="secondary-cta" style="margin-top: 20px;">Voir nos Annonces</a>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Location et Gestion Locative</h3>
+                    <p>De la recherche de locataires à la gestion quotidienne (loyers, réparations, litiges), confiez-nous votre patrimoine immobilier pour une tranquillité assurée.</p>
+                    <a href="contact.html?subject=GestionLocative" class="secondary-cta" style="margin-top: 20px;">Contact Gestion</a>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Sécurité Juridique & Financière</h3>
+                    <p>Nous garantissons la conformité de toutes nos opérations (construction et transaction). Contrats validés par experts, garantie financière et assurance décennale (pour la construction).</p>
+                    <a href="a-propos.html" class="secondary-cta" style="margin-top: 20px;">En savoir plus</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-bar">
+            <div class="container">
+                <h2>Un projet de Construction, Rénovation ou d'Achat ?</h2>
+                <p style="margin-bottom: 25px; color: #A0AEC0;">Contactez notre équipe d'experts pour un accompagnement sur mesure.</p>
+                <a href="contact.html" class="primary-cta">Prendre Contact Maintenant</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Hosada Bat</h3>
+                    <p>Construction et Immobilier avec transparence et expertise.</p>
+                </div>
+                <div>
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="services.html">Construction & Neuf</a></li>
+                        <li><a href="annonces.html">Acheter</a></li>
+                        <li><a href="annonces.html">Louer</a></li>
+                        <li><a href="services.html">Vendre (Estimation)</a></li>
+                        <li><a href="contact.html">Nous Contacter</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Informations Légales</h3>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions Légales</a></li>
+                        <li><a href="politique-confidentialite.html">Politique de Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 12 Rue de l'Immo, 75001 Paris</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@agencepro.fr</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Hosada Bat. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // ====================================
+            // GESTION DU MENU RESPONSIVE (Burger Menu)
+            // ====================================
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navList = document.getElementById('main-menu');
+            
+            if (menuToggle && navList) {
+                menuToggle.addEventListener('click', () => {
+                    navList.classList.toggle('is-open'); 
+                    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+                    menuToggle.setAttribute('aria-expanded', !isExpanded);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

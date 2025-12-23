@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Moderne 4 Pièces - Toulouse - Hosada Bat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* CSS GLOBAL (Cohérence de marque) */
+        /* ==================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #F7F7F7; }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { margin-bottom: 0.8em; color: #2D3748; font-weight: 600; }
+        h1 { font-size: 2.2em; line-height: 1.2; }
+        a { text-decoration: none; color: #3182CE; transition: color 0.3s; }
+
+        .primary-cta {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            background-color: #3182CE;
+            color: white !important;
+            border: none;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            width: 100%;
+        }
+        .primary-cta:hover { background-color: #2C5282; }
+
+        /* HEADER */
+        .main-header { background-color: #FFFFFF; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); padding: 20px 0 10px; }
+        .main-header .container { display: flex; flex-direction: column; gap: 10px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.6em; font-weight: 700; color: #2D3748; }
+        .logo i { color: #3182CE; }
+        
+        .nav-list { list-style: none; display: flex; width: 100%; justify-content: flex-start; padding-bottom: 5px; }
+        .nav-list li a { font-weight: 500; color: #4A4A4A; border-bottom: 3px solid transparent; padding: 10px 15px; display: block; }
+        .nav-list li a:hover, .nav-list li .active { color: #3182CE; border-bottom: 3px solid #3182CE; }
+        .cta-admin { font-weight: 600; color: #E53E3E !important; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5em; cursor: pointer; color: #4A4A4A; }
+
+        /* ==================================== */
+        /* STYLES DÉTAIL ANNONCE */
+        /* ==================================== */
+        
+        /* En-tête de l'annonce */
+        .annonce-detail-header { background-color: white; padding: 30px 0; border-bottom: 1px solid #E2E8F0; }
+        .header-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+        .price-tag { font-size: 2.5em; font-weight: 700; color: #E53E3E; white-space: nowrap; }
+        .location-info { color: #718096; display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+
+        /* Contenu Principal */
+        .main-content-grid { display: flex; gap: 40px; padding: 40px 0; }
+        .description-column { flex: 2; }
+        .sidebar-column { flex: 1; }
+
+        /* Galerie Simulée */
+        .image-gallery { 
+            position: relative; height: 450px; background-color: #2D3748; border-radius: 8px; overflow: hidden; margin-bottom: 30px;
+            background-image: url('https://images.unsplash.com/photo-1600585154340-be6199f7e009?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center;
+        }
+        .gallery-overlay { position: absolute; bottom: 20px; right: 20px; background: rgba(0,0,0,0.7); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85em; }
+
+        /* Barre de caractéristiques */
+        .key-features { 
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; background: #EBF8FF; 
+            padding: 25px; border-radius: 8px; margin-bottom: 35px; text-align: center;
+        }
+        .feature-item i { font-size: 1.5em; color: #3182CE; margin-bottom: 8px; }
+        .feature-item p { font-weight: 700; font-size: 1.1em; color: #2D3748; }
+        .feature-item span { font-size: 0.8em; color: #718096; text-transform: uppercase; }
+
+        /* Sections de texte */
+        .section-details { margin-bottom: 40px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .section-details h2 { font-size: 1.5em; border-left: 4px solid #3182CE; padding-left: 15px; margin-bottom: 20px; }
+        .section-details p { margin-bottom: 15px; color: #4A5568; }
+
+        .specs-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .specs-list li { display: flex; align-items: center; gap: 10px; padding: 10px; background: #F7FAFC; border-radius: 4px; font-size: 0.9em; }
+        .specs-list li i { color: #3182CE; width: 20px; }
+
+        /* Sidebar Contact */
+        .sidebar-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); position: sticky; top: 20px; }
+        .agent-profile { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #EDF2F7; }
+        .agent-profile img { width: 65px; height: 65px; border-radius: 50%; object-fit: cover; border: 2px solid #3182CE; }
+        .agent-profile h4 { margin: 0; color: #2D3748; }
+        .agent-profile p { margin: 0; font-size: 0.85em; color: #718096; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #E2E8F0; border-radius: 4px; font-family: inherit; }
+
+        /* FOOTER */
+        .main-footer { background-color: #2D3748; color: #A0AEC0; padding: 50px 0 20px; font-size: 0.9em; margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-grid h3 { color: white; font-size: 1.2em; }
+        .footer-grid ul { list-style: none; }
+        .footer-grid ul li a { color: #A0AEC0; padding: 5px 0; display: block; }
+        .footer-grid ul li a:hover { color: #3182CE; }
+        .footer-bottom { text-align: center; border-top: 1px solid #4A5568; padding-top: 20px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .header-grid, .main-content-grid { flex-direction: column; }
+            .sidebar-column { width: 100%; }
+            .price-tag { margin-top: 10px; }
+            .image-gallery { height: 300px; }
+        }
+        @media (max-width: 767px) {
+            .menu-toggle { display: block; }
+            .nav-list { display: none; flex-direction: column; width: 100%; background: white; }
+            .nav-list.is-open { display: flex; }
+            .key-features { grid-template-columns: 1fr 1fr; }
+            .specs-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hammer"></i> Hosada Bat
+                </a>
+                <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+            <nav class="main-nav">
+                <ul id="main-menu" class="nav-list">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="annonces.html" class="active">Annonces</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin/login.html" class="cta-admin"><i class="fas fa-user-shield"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <section class="annonce-detail-header">
+            <div class="container">
+                <div class="header-grid">
+                    <div>
+                        <span style="color: #3182CE; font-weight: 600; text-transform: uppercase; font-size: 0.8em;">Exclusivité Hosada Bat</span>
+                        <h1>Villa Moderne 4 Pièces avec Terrasse Sud</h1>
+                        <p class="location-info"><i class="fas fa-map-marker-alt"></i> 31400 Toulouse - Quartier Rangueil</p>
+                        <p style="font-size: 0.85em; color: #A0AEC0;">Réf : HB-V1048 | Mise à jour : 12/03/2025</p>
+                    </div>
+                    <div class="price-tag">395 000 €</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container main-content-grid">
+            
+            <div class="description-column">
+                <div class="image-gallery">
+                    <div class="gallery-overlay"><i class="fas fa-camera"></i> 1 / 8 photos</div>
+                </div>
+
+                <div class="key-features">
+                    <div class="feature-item">
+                        <i class="fas fa-expand-alt"></i>
+                        <p>95 m²</p>
+                        <span>Habitable</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bed"></i>
+                        <p>3</p>
+                        <span>Chambres</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shower"></i>
+                        <p>2</p>
+                        <span>Salles d'eau</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-warehouse"></i>
+                        <p>Oui</p>
+                        <span>Garage</span>
+                    </div>
+                </div>
+
+                <div class="section-details">
+                    <h2>L'avis de l'expert Hosada Bat</h2>
+                    <p>Cette villa contemporaine de 2018 bénéficie de toute l'expertise constructive de notre région. Rare sur le secteur de Rangueil, elle allie une architecture sobre à une performance énergétique de premier plan (RT 2012).</p>
+                    <p>Le rez-de-chaussée s'articule autour d'une pièce de vie traversante de 40m², baignée de lumière grâce à ses larges baies vitrées en aluminium. La cuisine, signée par un grand cuisiniste, reste entièrement équipée.</p>
+                    <p><strong>Côté BTP :</strong> La structure en briques hautes performances et l'isolation renforcée vous garantissent une maîtrise totale de vos factures d'énergie. Une extension est techniquement envisageable sur la parcelle.</p>
+                </div>
+
+                <div class="section-details">
+                    <h2>Fiche Technique & Performance</h2>
+                    <ul class="specs-list">
+                        <li><i class="fas fa-bolt"></i> DPE : Classe C (Économe)</li>
+                        <li><i class="fas fa-leaf"></i> GES : Classe A (Faible émission)</li>
+                        <li><i class="fas fa-thermometer-half"></i> Chauffage : Pompe à chaleur Air/Air</li>
+                        <li><i class="fas fa-shield-alt"></i> Garantie : Dommage-Ouvrage en cours</li>
+                        <li><i class="fas fa-vector-square"></i> Terrain : 250 m² clos</li>
+                        <li><i class="fas fa-coins"></i> Taxe foncière : 1 240 € / an</li>
+                    </ul>
+                </div>
+            </div>
+
+            <aside class="sidebar-column">
+                <div class="sidebar-card">
+                    <div class="agent-profile">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Sophie Duval">
+                        <div>
+                            <h4>Sophie Duval</h4>
+                            <p>Conseillère Immobilier & BTP</p>
+                        </div>
+                    </div>
+
+                    <form id="contact-agent">
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Téléphone">
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4">Bonjour, je souhaiterais obtenir plus d'informations et organiser une visite pour la référence HB-V1048.</textarea>
+                        </div>
+                        <button type="submit" class="primary-cta">Demander une visite</button>
+                    </form>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p style="font-size: 0.8em; color: #718096;"><i class="fas fa-lock"></i> Vos données sont protégées.</p>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    <a href="annonces.html"><i class="fas fa-arrow-left"></i> Retour aux annonces</a>
+                </p>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Hosada Bat</h3>
+                    <p>Votre partenaire expert en immobilier et construction durable.</p>
+                </div>
+                <div>
+                    <h3>Expertises</h3>
+                    <ul>
+                        <li><a href="services.html">Construction Neuve</a></li>
+                        <li><a href="services.html">Rénovation Énergétique</a></li>
+                        <li><a href="annonces.html">Transaction Immobilière</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Informations</h3>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions Légales</a></li>
+                        <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+                        <li><a href="contact.html">Plan du site</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-envelope"></i> contact@hosadabat.fr</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Hosada Bat. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Menu Mobile
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navList = document.getElementById('main-menu');
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    navList.classList.toggle('is-open');
+                });
+            }
+
+            // Formulaire
+            const form = document.getElementById('contact-agent');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert("Votre demande a bien été transmise à Sophie Duval. Elle vous recontactera sous peu.");
+                    form.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
