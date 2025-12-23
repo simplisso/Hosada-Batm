@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Demandes de Contact (Leads) - Hosada Bat Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* CSS GLOBAL ADMIN (Héritage Hosada Bat) */
+        /* ==================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #4A4A4A; background-color: #E2E8F0; }
+        a { text-decoration: none; color: #3182CE; transition: color 0.3s; }
+        h1, h2, h3 { margin-bottom: 0.8em; color: #2D3748; font-weight: 600; }
+
+        /* Tags de Statut */
+        .status-tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tag-new { background-color: #C6F6D5; color: #22543D; } /* Nouveau */
+        .tag-contacted { background-color: #FEEBC8; color: #744210; } /* En cours */
+        .tag-converted { background-color: #BEE3F8; color: #2A4365; } /* Visite/Vendu */
+
+        /* STRUCTURE LAYOUT */
+        .admin-layout { display: flex; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background-color: #2D3748;
+            color: white;
+            padding: 20px 0;
+            flex-shrink: 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin: 0 20px 30px 20px;
+            border-bottom: 1px solid #4A5568;
+        }
+        .sidebar .logo { font-size: 1.4em; font-weight: 700; color: white; }
+        .sidebar .logo i { color: #3182CE; }
+        .sidebar-nav ul { list-style: none; padding: 0 10px; }
+        .sidebar-nav a {
+            display: flex; align-items: center; padding: 12px 15px; color: #A0AEC0;
+            border-radius: 4px; margin-bottom: 5px; transition: 0.3s;
+        }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background-color: #3182CE; color: white; }
+        .sidebar-nav a i { margin-right: 12px; width: 20px; text-align: center; }
+
+        /* MAIN CONTENT */
+        .main-content { flex-grow: 1; overflow-y: auto; }
+        .admin-topbar {
+            background-color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .admin-page-content { padding: 30px; }
+
+        /* FILTRES & RECHERCHE */
+        .leads-filter-bar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .search-box { position: relative; width: 300px; }
+        .search-box input { width: 100%; padding: 8px 12px 8px 35px; border: 1px solid #E2E8F0; border-radius: 6px; }
+        .search-box i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #A0AEC0; }
+
+        /* TABLEAU */
+        .data-table-container { background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 0.9em; }
+        .data-table th { text-align: left; padding: 15px; background: #F7FAFC; color: #718096; font-weight: 600; text-transform: uppercase; border-bottom: 2px solid #E2E8F0; }
+        .data-table td { padding: 15px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+        
+        .client-info strong { display: block; color: #2D3748; }
+        .client-info span { font-size: 0.85em; color: #718096; }
+
+        .actions-cell a { margin-right: 10px; color: #A0AEC0; transition: 0.3s; }
+        .actions-cell a:hover { color: #3182CE; }
+        .actions-cell a.delete:hover { color: #E53E3E; }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .sidebar { width: 70px; }
+            .sidebar-nav span, .sidebar-header span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo"><i class="fas fa-user-shield"></i> <span>Hosada Admin</span></a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> <span>Tableau de Bord</span></a></li>
+                    <li><a href="annonces-list.html"><i class="fas fa-building"></i> <span>Annonces</span></a></li>
+                    <li><a href="leads.html" class="active"><i class="fas fa-envelope-open-text"></i> <span>Demandes</span></a></li>
+                    <li><a href="agents.html"><i class="fas fa-users"></i> <span>Agents</span></a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> <span>Paramètres</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="admin-topbar">
+                <h1>Gestion des Leads</h1>
+                <div class="user-menu">
+                    <span style="font-weight: 600;"><i class="fas fa-user-circle"></i> Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-page-content">
+                <div class="leads-filter-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Rechercher un lead...">
+                    </div>
+                    <div>
+                        <select style="padding: 8px; border-radius: 6px; border: 1px solid #E2E8F0;">
+                            <option>Tous les statuts</option>
+                            <option>Nouveaux</option>
+                            <option>Contactés</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Contact</th>
+                                <th>Source / Bien</th>
+                                <th>Agent</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>22/12/2025<br><small>10:15</small></td>
+                                <td class="client-info">
+                                    <strong>Jean Dupont</strong>
+                                    <span>06 12 34 56 78</span>
+                                </td>
+                                <td>Villa Moderne (Ref: V1048)</td>
+                                <td>Sophie Duval</td>
+                                <td><span class="status-tag tag-new">Nouveau</span></td>
+                                <td class="actions-cell">
+                                    <a href="#" title="Voir détails"><i class="fas fa-eye"></i></a>
+                                    <a href="mailto:email@test.com" title="Répondre"><i class="fas fa-reply"></i></a>
+                                    <a href="#" class="delete" title="Supprimer"><i class="fas fa-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>21/12/2025<br><small>14:30</small></td>
+                                <td class="client-info">
+                                    <strong>Alice Martin</strong>
+                                    <span>alice.m@email.fr</span>
+                                </td>
+                                <td>Formulaire Contact Général</td>
+                                <td>Marc Lefevre</td>
+                                <td><span class="status-tag tag-contacted">En cours</span></td>
+                                <td class="actions-cell">
+                                    <a href="#" title="Voir détails"><i class="fas fa-eye"></i></a>
+                                    <a href="#" title="Répondre"><i class="fas fa-reply"></i></a>
+                                    <a href="#" class="delete" title="Supprimer"><i class="fas fa-trash"></i></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

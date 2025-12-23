@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Agents - Hosada Bat Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #E2E8F0; color: #4A4A4A; }
+        
+        .admin-layout { display: flex; min-height: 100vh; }
+
+        /* SIDEBAR (Héritage Hosada) */
+        .sidebar { width: 250px; background-color: #2D3748; color: white; padding: 20px 0; flex-shrink: 0; }
+        .sidebar-header { text-align: center; padding-bottom: 20px; margin: 0 20px 30px 20px; border-bottom: 1px solid #4A5568; }
+        .sidebar .logo { font-size: 1.4em; font-weight: 700; color: white; text-decoration: none; }
+        .sidebar .logo i { color: #3182CE; }
+        .sidebar-nav ul { list-style: none; padding: 0 10px; }
+        .sidebar-nav a { display: flex; align-items: center; padding: 12px 15px; color: #A0AEC0; text-decoration: none; border-radius: 4px; margin-bottom: 5px; }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background-color: #3182CE; color: white; }
+        .sidebar-nav a i { margin-right: 10px; }
+
+        /* CONTENT */
+        .main-content { flex-grow: 1; }
+        .admin-topbar { background: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .admin-page-content { padding: 30px; }
+
+        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .admin-cta { background: #3182CE; color: white; padding: 10px 20px; border-radius: 5px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
+
+        /* AGENTS GRID */
+        .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .agent-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; align-items: center; position: relative; }
+        
+        .agent-photo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-right: 20px; border: 3px solid #E2E8F0; }
+        
+        .agent-info h3 { margin: 0; font-size: 1.1em; color: #2D3748; }
+        .agent-info p { font-size: 0.85em; color: #718096; margin-bottom: 5px; }
+        
+        .agent-stats { display: flex; gap: 15px; margin-top: 10px; }
+        .stat-item { text-align: center; }
+        .stat-value { display: block; font-weight: 700; color: #3182CE; font-size: 1.1em; }
+        .stat-label { font-size: 0.7em; text-transform: uppercase; color: #A0AEC0; }
+
+        .agent-actions { position: absolute; top: 15px; right: 15px; display: flex; gap: 10px; }
+        .agent-actions a { color: #CBD5E0; transition: 0.3s; font-size: 0.9em; }
+        .agent-actions a:hover { color: #3182CE; }
+        .agent-actions a.delete-btn:hover { color: #E53E3E; }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 70px; }
+            .sidebar span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="logo"><i class="fas fa-user-shield"></i> <span>Hosada Bat</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> <span>Tableau de Bord</span></a></li>
+                <li><a href="annonces-list.html"><i class="fas fa-building"></i> <span>Annonces</span></a></li>
+                <li><a href="leads.html"><i class="fas fa-envelope-open-text"></i> <span>Leads</span></a></li>
+                <li><a href="agents.html" class="active"><i class="fas fa-users"></i> <span>Agents</span></a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> <span>Paramètres</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="admin-topbar">
+            <h1>Équipe Commerciale</h1>
+            <div class="user-menu">
+                <i class="fas fa-user-circle"></i> Admin
+            </div>
+        </header>
+
+        <div class="admin-page-content">
+            <div class="header-actions">
+                <h2>Liste des Agents</h2>
+                <a href="#" class="admin-cta"><i class="fas fa-user-plus"></i> Ajouter un Agent</a>
+            </div>
+
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-actions">
+                        <a href="#" title="Modifier"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="delete-btn" title="Supprimer"><i class="fas fa-trash-alt"></i></a>
+                    </div>
+                    <img src="https://i.pravatar.cc/150?u=sophie" alt="Sophie" class="agent-photo">
+                    <div class="agent-info">
+                        <h3>Sophie Duval</h3>
+                        <p><i class="fas fa-envelope"></i> s.duval@hosada.fr</p>
+                        <div class="agent-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">12</span>
+                                <span class="stat-label">Biens</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">8</span>
+                                <span class="stat-label">Ventes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-actions">
+                        <a href="#" title="Modifier"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="delete-btn" title="Supprimer"><i class="fas fa-trash-alt"></i></a>
+                    </div>
+                    <img src="https://i.pravatar.cc/150?u=marc" alt="Marc" class="agent-photo">
+                    <div class="agent-info">
+                        <h3>Marc Lefevre</h3>
+                        <p><i class="fas fa-envelope"></i> m.lefevre@hosada.fr</p>
+                        <div class="agent-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">7</span>
+                                <span class="stat-label">Biens</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">3</span>
+                                <span class="stat-label">Ventes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-actions">
+                        <a href="#" title="Modifier"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="delete-btn" title="Supprimer"><i class="fas fa-trash-alt"></i></a>
+                    </div>
+                    <img src="https://i.pravatar.cc/150?u=lucie" alt="Lucie" class="agent-photo">
+                    <div class="agent-info">
+                        <h3>Lucie Bernard</h3>
+                        <p><i class="fas fa-envelope"></i> l.bernard@hosada.fr</p>
+                        <div class="agent-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">Biens</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">11</span>
+                                <span class="stat-label">Ventes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
